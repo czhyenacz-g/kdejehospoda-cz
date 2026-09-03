@@ -1,0 +1,21 @@
+# Next.js
+/.next/
+/out/
+
+# Dependencies
+/node_modules/
+
+# Env — nikdy necommitovat secrets, jen .env.example
+.env*
+!.env.example
+
+# Misc
+*.tsbuildinfo
+.DS_Store
+next-env.d.ts
+
+# Vercel
+.vercel
+
+# Testy/build artefakty
+coverage/
