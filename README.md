@@ -31,6 +31,41 @@ npm run typecheck
 npm test
 ```
 
+## Jazykové verze a 18+ režim
+
+Stejný vzor jako [KdeJeMetro.cz](../prahametro-cz) — 4 samostatné,
+serverově vykreslené a indexovatelné jazykové URL, URL je jediný zdroj
+pravdy pro jazyk (žádná detekce z `navigator.language`, žádné klientské
+přepnutí bez navigace):
+
+| Jazyk | URL | `<html lang>` |
+|---|---|---|
+| Čeština | `/` | `cs` |
+| English | `/en` | `en` |
+| Deutsch | `/de` | `de` |
+| Українська | `/ua` | `uk` |
+
+`/uk` (ISO 639-1 kód jazyka) trvale přesměruje na `/ua` (viz
+`next.config.ts`) — žádná duplicitní indexovatelná cesta.
+
+- **`lib/i18n/`** — `types.ts` (Locale, route mapování), `dictionary.ts`
+  (typovaný slovník, `getDictionary`, `getCtaLabel`).
+- **`components/i18n/`** — `I18nProvider.tsx`/`I18nContext.ts`
+  (`locale` je neměnný prop odvozený routou), `LanguageMenu.tsx`
+  (skutečné `<a href>` odkazy mezi jazyky, ne JS-only přepínač),
+  `VulgarToggle.tsx`.
+- **Struktura rout:** `app/(cs)/`, `app/en/`, `app/de/`, `app/ua/` —
+  každá se svým vlastním root layoutem a `<html lang>` ("multiple root
+  layouts" vzorec, stejně jako KdeJeMetro.cz).
+
+**18+ režim** (`components/i18n/VulgarToggle.tsx`) je jen textový humor,
+žádná kontrola věku ani jiný obsah — mění POUZE text CTA tlačítka
+(`dict.finder.cta` → `dict.finder.ctaVulgar`, viz `getCtaLabel()`). `<h1>`
+zůstává vždy stabilní (`dict.finder.heading`), nezávisle na režimu — kvůli
+konzistentnímu SEO nadpisu. Stav se ukládá do `localStorage`
+(`kdejehospoda_vulgar`), nezávisle na jazyce a nikdy neovlivňuje data o
+podnicích.
+
 ## Places engine — obecný datový model
 
 **Nejdůležitější architektonické rozhodnutí projektu:** datový model a

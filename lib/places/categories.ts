@@ -24,13 +24,7 @@ export function mapOsmAmenityToCategory(amenity: string | undefined): PlaceCateg
   return OSM_AMENITY_TO_CATEGORY[amenity] ?? null;
 }
 
-/** Popisky/emoji pro UI — jen pro kategorie, které KdeJeHospoda.cz v MVP skutečně nabízí (zadání bod 14). */
-export const CATEGORY_LABEL_CS: Partial<Record<PlaceCategory, string>> = {
-  pub: "Hospoda",
-  bar: "Bar",
-  biergarten: "Zahrádka / biergarten",
-};
-
+/** Emoji pro UI — jazykově nezávislé, textové popisky jsou v lib/i18n/dictionary.ts (dict.categories). */
 export const CATEGORY_EMOJI: Partial<Record<PlaceCategory, string>> = {
   pub: "🍺",
   bar: "🍸",

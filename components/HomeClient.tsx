@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { LocateFixed } from "lucide-react";
 import { useGeolocation } from "../hooks/useGeolocation.ts";
 import { DEFAULT_CATEGORIES } from "../lib/places/categories.ts";
+import { getCtaLabel } from "../lib/i18n/dictionary.ts";
+import { useI18n } from "./i18n/I18nContext.ts";
 import type { PlaceCategory } from "../lib/places/types.ts";
 import type { PlaceWithDistance } from "../lib/places/nearest-places.ts";
 import PlaceCard from "./PlaceCard.tsx";
@@ -12,12 +14,13 @@ const RESULT_LIMIT = 3;
 
 type FetchState = { kind: "idle" } | { kind: "loading" } | { kind: "success"; places: PlaceWithDistance[] } | { kind: "error" };
 
-/** Toggle: klik na kategorii zúží výběr jen na ni, druhý klik na tu samou vrátí "vše" (zadání bod 14 — jednoduché chips, žádný komplikovaný filtr). */
+/** Toggle: klik na kategorii zúží výběr jen na ni, druhý klik na tu samou vrátí "vše" (jednoduché chips, žádný komplikovaný filtr). */
 function toggleCategory(current: PlaceCategory[], category: PlaceCategory): PlaceCategory[] {
   return current.length === 1 && current[0] === category ? DEFAULT_CATEGORIES : [category];
 }
 
 export default function HomeClient() {
+  const { locale, dict, vulgar } = useI18n();
   const { status, locate } = useGeolocation();
   const [categories, setCategories] = useState<PlaceCategory[]>(DEFAULT_CATEGORIES);
   const [fetchState, setFetchState] = useState<FetchState>({ kind: "idle" });
@@ -57,8 +60,8 @@ export default function HomeClient() {
   return (
     <div className="mx-auto w-full max-w-md px-4 py-8">
       <div className="text-center">
-        <h1 className="text-3xl font-extrabold text-gray-900">🍺 Kde je hospoda?</h1>
-        <p className="mt-2 text-base text-gray-600">Najdi nejbližší hospodu podle své aktuální polohy.</p>
+        <h1 className="text-3xl font-extrabold text-gray-900">🍺 {dict.finder.heading}</h1>
+        <p className="mt-2 text-base text-gray-600">{dict.finder.subtitle}</p>
       </div>
 
       <button
@@ -68,31 +71,31 @@ export default function HomeClient() {
         className="mt-6 flex min-h-[56px] w-full items-center justify-center gap-2 rounded-2xl bg-beer-600 px-5 text-lg font-bold text-white transition hover:bg-beer-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-beer-700 focus-visible:ring-offset-2 disabled:opacity-60"
       >
         <LocateFixed aria-hidden="true" size={24} strokeWidth={2.25} />
-        {status.kind === "locating" ? "Hledám polohu…" : "Najít nejbližší hospodu"}
+        {status.kind === "locating" ? dict.finder.ctaLocating : getCtaLabel(locale, vulgar)}
       </button>
 
-      <p className="mt-3 text-center text-xs text-gray-400">Vaše poloha slouží pouze k nalezení nejbližších podniků a nikam se neukládá.</p>
+      <p className="mt-3 text-center text-xs text-gray-400">{dict.finder.privacyNote}</p>
 
       {origin && (
         <div className="mt-6 flex justify-center gap-2">
-          <CategoryChip label="🍺 Hospody" active={categories.length === 1 && categories[0] === "pub"} onClick={() => setCategories((c) => toggleCategory(c, "pub"))} />
-          <CategoryChip label="🍸 Bary" active={categories.length === 1 && categories[0] === "bar"} onClick={() => setCategories((c) => toggleCategory(c, "bar"))} />
+          <CategoryChip label={dict.categories.pubChip} active={categories.length === 1 && categories[0] === "pub"} onClick={() => setCategories((c) => toggleCategory(c, "pub"))} />
+          <CategoryChip label={dict.categories.barChip} active={categories.length === 1 && categories[0] === "bar"} onClick={() => setCategories((c) => toggleCategory(c, "bar"))} />
         </div>
       )}
 
       <div aria-live="polite" className="mt-4 flex flex-col gap-3">
         <StatusMessage statusKind={status.kind} />
 
-        {fetchState.kind === "loading" && <p className="text-center text-sm text-gray-500">Hledám podniky poblíž…</p>}
-        {fetchState.kind === "error" && <p className="rounded-xl bg-red-50 p-3 text-center text-sm font-medium text-red-800">Nepodařilo se načíst hospody poblíž. Zkus to prosím znovu.</p>}
+        {fetchState.kind === "loading" && <p className="text-center text-sm text-gray-500">{dict.finder.loading}</p>}
+        {fetchState.kind === "error" && <p className="rounded-xl bg-red-50 p-3 text-center text-sm font-medium text-red-800">{dict.finder.error}</p>}
 
         {fetchState.kind === "success" && fetchState.places.length === 0 && (
-          <p className="rounded-xl bg-gray-50 p-3 text-center text-sm text-gray-600">V okolí se nepodařilo najít žádný podnik.</p>
+          <p className="rounded-xl bg-gray-50 p-3 text-center text-sm text-gray-600">{dict.finder.empty}</p>
         )}
 
         {fetchState.kind === "success" && fetchState.places.length > 0 && origin && (
           <>
-            <h2 className="text-sm font-semibold uppercase tracking-wide text-gray-500">Hospody poblíž</h2>
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-gray-500">{dict.finder.resultsHeading}</h2>
             {fetchState.places.map((place) => (
               <PlaceCard key={place.id} place={place} origin={origin} />
             ))}
@@ -119,29 +122,31 @@ function CategoryChip({ label, active, onClick }: { label: string; active: boole
 }
 
 function StatusMessage({ statusKind }: { statusKind: string }) {
+  const { dict } = useI18n();
+
   switch (statusKind) {
     case "denied":
       return (
         <p role="alert" className="rounded-xl bg-red-50 p-3 text-center text-sm font-medium text-red-800">
-          Přístup k poloze byl zamítnut. Povol ho v nastavení prohlížeče (obvykle ikona zámku/polohy vedle adresního řádku) a zkus to znovu.
+          {dict.finder.status.denied}
         </p>
       );
     case "unavailable":
       return (
         <p role="alert" className="rounded-xl bg-red-50 p-3 text-center text-sm font-medium text-red-800">
-          Polohu se nepodařilo zjistit. Zkontroluj, že máš zapnuté GPS/lokalizační služby, a zkus to znovu.
+          {dict.finder.status.unavailable}
         </p>
       );
     case "timeout":
       return (
         <p role="alert" className="rounded-xl bg-red-50 p-3 text-center text-sm font-medium text-red-800">
-          Zjišťování polohy trvalo příliš dlouho. Zkus to prosím znovu.
+          {dict.finder.status.timeout}
         </p>
       );
     case "unsupported":
       return (
         <p role="alert" className="rounded-xl bg-red-50 p-3 text-center text-sm font-medium text-red-800">
-          Tenhle prohlížeč neumí zjistit polohu. Zkus jiný prohlížeč nebo zařízení.
+          {dict.finder.status.unsupported}
         </p>
       );
     default:
