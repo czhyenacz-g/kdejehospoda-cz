@@ -50,6 +50,34 @@ describe("getCtaLabel — 18+ režim mění JEN text CTA tlačítka", () => {
   });
 });
 
+describe("crossLink — odkaz na sesterskou appku KdeJeMetro.cz", () => {
+  test("žádný text (otázka/odpověď/popisek odkazu) není prázdný v žádném jazyce", () => {
+    for (const locale of LOCALES) {
+      const dict = getDictionary(locale);
+      assert.notEqual(dict.crossLink.question.trim(), "");
+      assert.notEqual(dict.crossLink.answer.trim(), "");
+      assert.notEqual(dict.crossLink.linkLabel.trim(), "");
+    }
+  });
+
+  test("odpověď zmiňuje KdeJeMetro.cz jako čitelný text (i mimo samotný odkaz)", () => {
+    for (const locale of LOCALES) {
+      const dict = getDictionary(locale);
+      assert.match(dict.crossLink.answer, /KdeJeMetro\.cz/);
+    }
+  });
+});
+
+describe("adBanner — banner pro majitele podniků", () => {
+  test("text není prázdný v žádném jazyce, email je stejný napříč jazyky", () => {
+    for (const locale of LOCALES) {
+      const dict = getDictionary(locale);
+      assert.notEqual(dict.adBanner.text.trim(), "");
+      assert.equal(dict.adBanner.email, "ads@kdejehospoda.cz");
+    }
+  });
+});
+
 describe("routeToLocale / localeToRoute — konzistence map", () => {
   test("localeToRoute a routeToLocale jsou vzájemně inverzní", async () => {
     const { localeToRoute, routeToLocale } = await import("../lib/i18n/types.ts");

@@ -49,6 +49,17 @@ export type Dictionary = {
   footer: {
     dataLabel: string;
   };
+  /** Malý odkaz na sesterskou appku KdeJeMetro.cz (stejný "otázka + odkaz" vzor jako FAQ v KdeJeMetro.cz, viz README). */
+  crossLink: {
+    question: string;
+    answer: string;
+    linkLabel: string;
+  };
+  /** Banner úplně dole na stránce, zvoucí majitele podniků k inzerci — `email` je stejný ve všech jazycích. */
+  adBanner: {
+    text: string;
+    email: string;
+  };
 };
 
 const cs: Dictionary = {
@@ -92,6 +103,15 @@ const cs: Dictionary = {
   },
   footer: {
     dataLabel: "Data: OpenStreetMap přispěvatelé (ODbL).",
+  },
+  crossLink: {
+    question: "Hledáte nejbližší metro?",
+    answer: "To KdeJeHospoda.cz neřeší — použijte sesterskou aplikaci KdeJeMetro.cz, která stejným způsobem podle vaší polohy najde nejbližší vstup do pražského metra.",
+    linkLabel: "KdeJeMetro.cz",
+  },
+  adBanner: {
+    text: "Máš hodně hustou knajpu? Chceš aby o ní věděli i ostatní? Napiš na",
+    email: "ads@kdejehospoda.cz",
   },
 };
 
@@ -137,6 +157,15 @@ const en: Dictionary = {
   footer: {
     dataLabel: "Data: OpenStreetMap contributors (ODbL).",
   },
+  crossLink: {
+    question: "Looking for the nearest metro?",
+    answer: "That's not something KdeJeHospoda.cz covers — use our sister app KdeJeMetro.cz, which finds the nearest Prague Metro entrance based on your location the same way.",
+    linkLabel: "KdeJeMetro.cz",
+  },
+  adBanner: {
+    text: "Got a really great pub? Want others to know about it too? Email us at",
+    email: "ads@kdejehospoda.cz",
+  },
 };
 
 const de: Dictionary = {
@@ -181,6 +210,15 @@ const de: Dictionary = {
   footer: {
     dataLabel: "Daten: OpenStreetMap-Mitwirkende (ODbL).",
   },
+  crossLink: {
+    question: "Suchen Sie die nächste U-Bahn-Station?",
+    answer: "Das deckt KdeJeHospoda.cz nicht ab — nutzen Sie unsere Schwester-App KdeJeMetro.cz, die auf die gleiche Weise anhand Ihres Standorts den nächsten Eingang zur Prager Metro findet.",
+    linkLabel: "KdeJeMetro.cz",
+  },
+  adBanner: {
+    text: "Hast du eine richtig coole Kneipe? Möchtest du, dass auch andere davon erfahren? Schreib uns an",
+    email: "ads@kdejehospoda.cz",
+  },
 };
 
 const uk: Dictionary = {
@@ -224,6 +262,15 @@ const uk: Dictionary = {
   },
   footer: {
     dataLabel: "Дані: учасники OpenStreetMap (ODbL).",
+  },
+  crossLink: {
+    question: "Шукаєте найближче метро?",
+    answer: "На жаль, KdeJeHospoda.cz цим не займається — скористайтеся спорідненим застосунком KdeJeMetro.cz, який так само за вашим місцезнаходженням знаходить найближчий вхід до празького метро.",
+    linkLabel: "KdeJeMetro.cz",
+  },
+  adBanner: {
+    text: "У вас класний паб? Хочете, щоб про нього дізналися й інші? Напишіть нам на",
+    email: "ads@kdejehospoda.cz",
   },
 };
 

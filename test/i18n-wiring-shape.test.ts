@@ -10,6 +10,32 @@ function readSource(relativePath: string): string {
   return readFileSync(fileURLToPath(new URL(`../${relativePath}`, import.meta.url)), "utf-8");
 }
 
+describe("components/HomePage.tsx — pozadí obsahu a odkaz na KdeJeMetro.cz", () => {
+  const source = readSource("components/HomePage.tsx");
+
+  test("<main> má nastavené pozadí z public/hero-hospoda.webp", () => {
+    assert.match(source, /bg-\[url\('\/hero-hospoda\.webp'\)\]/);
+  });
+
+  test("odkaz na kdejemetro.cz je skutečný <a href> s target=_blank a rel=noopener", () => {
+    assert.match(source, /href="https:\/\/kdejemetro\.cz"/);
+    assert.match(source, /target="_blank"/);
+    assert.match(source, /rel="noopener noreferrer"/);
+  });
+
+  test("používá dict.crossLink texty, ne natvrdo zapsané", () => {
+    assert.match(source, /\{dict\.crossLink\.question\}/);
+    assert.match(source, /\{dict\.crossLink\.answer\}/);
+    assert.match(source, /\{dict\.crossLink\.linkLabel\}/);
+  });
+
+  test("banner pro inzerci je mailto: odkaz s dict.adBanner texty, ne natvrdo zapsaný e-mail", () => {
+    assert.match(source, /href=\{`mailto:\$\{dict\.adBanner\.email\}`\}/);
+    assert.match(source, /\{dict\.adBanner\.text\}/);
+    assert.doesNotMatch(source, /mailto:ads@kdejehospoda\.cz/);
+  });
+});
+
 describe("components/i18n/VulgarToggle.tsx", () => {
   const source = readSource("components/i18n/VulgarToggle.tsx");
 

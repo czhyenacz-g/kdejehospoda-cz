@@ -66,6 +66,27 @@ konzistentnímu SEO nadpisu. Stav se ukládá do `localStorage`
 (`kdejehospoda_vulgar`), nezávisle na jazyce a nikdy neovlivňuje data o
 podnicích.
 
+## Pozadí obsahu, odkaz na KdeJeMetro.cz a banner pro inzerci
+
+- **Pozadí:** `public/hero-hospoda.webp` — ilustrace nahraná do
+  [Universal Content API](https://content-api.darbujan.com/media/52)
+  (media systém sdílený s HowToFish.cz/Gembl.cz/KdeJeMetro.cz), staženo
+  a uložené lokálně jako statický asset (appka za běhu content-api
+  nevolá). Zdroj už byl ve formátu WebP, žádná další konverze nebyla
+  potřeba. Vykreslené na `<main>` stejnou technikou jako
+  KdeJeMetro.cz (`components/HomePage.tsx`) — `bg-top bg-no-repeat
+  bg-[length:100%_auto]`, `fixed` jen od `md:` výš (mobilní Safari má
+  s `background-attachment: fixed` výkonové problémy).
+- **Odkaz na KdeJeMetro.cz:** malá karta pod hlavním obsahem (`dict.crossLink`
+  v `lib/i18n/dictionary.ts`, ve všech 4 jazycích) — stejný "otázka +
+  odpověď + odkaz" vzor jako FAQ položka "Kde je nejbližší hospoda?" v
+  KdeJeMetro.cz, jen jako jedna statická karta (appka tu nemá plnou FAQ
+  sekci).
+- **Banner pro inzerci:** úplně dole na stránce (`dict.adBanner`), zve
+  majitele podniků k napsání na `ads@kdejehospoda.cz` (stejná adresa ve
+  všech jazycích, jen text kolem je přeložený). Čistě informační mailto
+  odkaz, žádný formulář ani platební systém.
+
 ## Places engine — obecný datový model
 
 **Nejdůležitější architektonické rozhodnutí projektu:** datový model a
