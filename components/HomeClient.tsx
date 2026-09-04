@@ -59,7 +59,10 @@ export default function HomeClient() {
 
   return (
     <div className="mx-auto w-full max-w-md px-4 py-8">
-      <div className="text-center">
+      {/* Bílé pozadí za textem na hero ilustraci jen na mobilu (kde je vidět
+          víc barevných okrajů obrázku, ne jeho světlý střed jako na
+          desktopu) — od `sm:` výš zůstává text přímo na pozadí, beze změny. */}
+      <div className="rounded-2xl bg-white/90 px-4 py-4 text-center shadow-sm sm:bg-transparent sm:px-0 sm:py-0 sm:shadow-none">
         <h1 className="text-3xl font-extrabold text-gray-900">🍺 {dict.finder.heading}</h1>
         <p className="mt-2 text-base text-gray-600">{dict.finder.subtitle}</p>
       </div>
@@ -74,7 +77,9 @@ export default function HomeClient() {
         {status.kind === "locating" ? dict.finder.ctaLocating : getCtaLabel(locale, vulgar)}
       </button>
 
-      <p className="mt-3 text-center text-xs text-gray-400">{dict.finder.privacyNote}</p>
+      <p className="mx-auto mt-3 w-fit rounded-full bg-white/90 px-3 py-1 text-center text-xs text-gray-400 shadow-sm sm:bg-transparent sm:px-0 sm:py-0 sm:shadow-none">
+        {dict.finder.privacyNote}
+      </p>
 
       {origin && (
         <div className="mt-6 flex justify-center gap-2">
