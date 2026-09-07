@@ -60,6 +60,17 @@ export type Dictionary = {
     text: string;
     email: string;
   };
+  /** "Přidat na plochu" (viz components/pwa/InstallPrompt.tsx) — texty putují do jinak brand-neutrální komponenty jako props, ne natvrdo zapsané uvnitř ní. */
+  pwa: {
+    title: string;
+    subtitle: string;
+    installCta: string;
+    dismissAriaLabel: string;
+    iosTitle: string;
+    /** 2 kroky: klepnout na Sdílet, pak zvolit Přidat na plochu — žádný fake instalační krok. */
+    iosSteps: [string, string];
+    iosCloseLabel: string;
+  };
 };
 
 const cs: Dictionary = {
@@ -112,6 +123,15 @@ const cs: Dictionary = {
   adBanner: {
     text: "Máš hodně hustou knajpu? Chceš aby o ní věděli i ostatní? Napiš na",
     email: "ads@kdejehospoda.cz",
+  },
+  pwa: {
+    title: "Mějte hospody vždy po ruce",
+    subtitle: "Přidejte si KdeJeHospoda.cz na plochu telefonu.",
+    installCta: "Přidat na plochu",
+    dismissAriaLabel: "Zavřít nabídku instalace",
+    iosTitle: "Přidání na plochu",
+    iosSteps: ["Klepněte na ikonu Sdílet v liště Safari.", "Vyberte „Přidat na plochu“."],
+    iosCloseLabel: "Zavřít návod",
   },
 };
 
@@ -166,6 +186,15 @@ const en: Dictionary = {
     text: "Got a really great pub? Want others to know about it too? Email us at",
     email: "ads@kdejehospoda.cz",
   },
+  pwa: {
+    title: "Keep pubs one tap away",
+    subtitle: "Add KdeJeHospoda.cz to your home screen.",
+    installCta: "Add to Home Screen",
+    dismissAriaLabel: "Dismiss install prompt",
+    iosTitle: "Add to Home Screen",
+    iosSteps: ["Tap the Share icon in Safari's toolbar.", 'Choose "Add to Home Screen".'],
+    iosCloseLabel: "Close instructions",
+  },
 };
 
 const de: Dictionary = {
@@ -219,6 +248,15 @@ const de: Dictionary = {
     text: "Hast du eine richtig coole Kneipe? Möchtest du, dass auch andere davon erfahren? Schreib uns an",
     email: "ads@kdejehospoda.cz",
   },
+  pwa: {
+    title: "Kneipen immer griffbereit",
+    subtitle: "Fügen Sie KdeJeHospoda.cz Ihrem Startbildschirm hinzu.",
+    installCta: "Zum Startbildschirm hinzufügen",
+    dismissAriaLabel: "Installationshinweis schließen",
+    iosTitle: "Zum Startbildschirm hinzufügen",
+    iosSteps: ["Tippen Sie in Safari auf das Symbol „Teilen“.", "Wählen Sie „Zum Home-Bildschirm“."],
+    iosCloseLabel: "Anleitung schließen",
+  },
 };
 
 const uk: Dictionary = {
@@ -271,6 +309,15 @@ const uk: Dictionary = {
   adBanner: {
     text: "У вас класний паб? Хочете, щоб про нього дізналися й інші? Напишіть нам на",
     email: "ads@kdejehospoda.cz",
+  },
+  pwa: {
+    title: "Паб завжди під рукою",
+    subtitle: "Додайте KdeJeHospoda.cz на головний екран телефону.",
+    installCta: "Додати на головний екран",
+    dismissAriaLabel: "Закрити пропозицію встановлення",
+    iosTitle: "Додати на головний екран",
+    iosSteps: ["Натисніть значок «Поділитися» в Safari.", "Виберіть «Додати на головний екран»."],
+    iosCloseLabel: "Закрити інструкцію",
   },
 };
 

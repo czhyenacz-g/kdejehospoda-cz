@@ -1,6 +1,7 @@
 import I18nProvider from "./i18n/I18nProvider.tsx";
 import AppHeader from "./AppHeader.tsx";
 import HomeClient from "./HomeClient.tsx";
+import InstallPrompt from "./pwa/InstallPrompt.tsx";
 import { getDictionary } from "../lib/i18n/dictionary.ts";
 import type { Locale } from "../lib/i18n/types.ts";
 
@@ -24,6 +25,13 @@ export default function HomePage({ locale }: { locale: Locale }) {
             výkonem/renderováním, proto tam zůstává výchozí `bg-scroll`. */}
         <main className="flex flex-1 flex-col bg-[url('/hero-hospoda.webp')] bg-top bg-no-repeat bg-[length:100%_auto] md:bg-fixed">
           <HomeClient />
+          {/* Pod hlavní funkční částí (vyhledávač + výsledky), NE jako
+              fullscreen popup/modal — nic tu nepřekrývá výsledky ani
+              tlačítka výš. Barva CTA (beer-600) je jediné místo, kde
+              tenhle konkrétní projekt "obarvuje" jinak brand-neutrální
+              komponentu (viz InstallPrompt.tsx, převzato z
+              KdeJeMetro.cz). */}
+          <InstallPrompt texts={dict.pwa} ctaClassName="bg-beer-600 hover:bg-beer-700" />
           {/* Odkaz na sesterskou appku KdeJeMetro.cz — stejný "otázka +
               odpověď + odkaz" vzor jako FAQ v KdeJeMetro.cz (viz jeho
               lib/seo/content.ts, položka "Kde je nejbližší hospoda?"),
