@@ -5,6 +5,9 @@ import InstallPrompt from "./pwa/InstallPrompt.tsx";
 import { getDictionary } from "../lib/i18n/dictionary.ts";
 import type { Locale } from "../lib/i18n/types.ts";
 
+/** Odkaz na stránku /mcp (napojení AI asistenta). Stránka je česky, popisek podle jazyka webu. */
+const MCP_LABEL: Record<Locale, string> = { cs: "Pro AI (MCP)", en: "For AI (MCP)", de: "Für KI (MCP)", uk: "Для ШІ (MCP)" };
+
 /**
  * Sdílená homepage pro všechny 4 jazykové routy (stejný vzor jako
  * KdeJeMetro.cz components/HomePage.tsx) — Server Component, `locale`
@@ -54,6 +57,11 @@ export default function HomePage({ locale }: { locale: Locale }) {
         </main>
         <footer className="mx-auto mt-auto w-full max-w-md px-4 pb-6 text-center text-xs text-gray-400">
           <p>{dict.footer.dataLabel}</p>
+          <p className="mt-2">
+            <a href="/mcp" className="underline underline-offset-2 hover:text-beer-700">
+              {MCP_LABEL[locale]}
+            </a>
+          </p>
         </footer>
         {/* Banner pro majitele podniků — úplně dole na stránce, pod
             patičkou s atribucí dat. `email` je stejný ve všech jazycích

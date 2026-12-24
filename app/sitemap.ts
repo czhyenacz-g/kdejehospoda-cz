@@ -16,5 +16,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: EN_URL, changeFrequency: "weekly", priority: 0.9, alternates: { languages: LANGUAGES } },
     { url: DE_URL, changeFrequency: "weekly", priority: 0.9, alternates: { languages: LANGUAGES } },
     { url: UA_URL, changeFrequency: "weekly", priority: 0.9, alternates: { languages: LANGUAGES } },
+    { url: `${SITE_URL}/mcp`, changeFrequency: "monthly", priority: 0.4 },
   ];
 }

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.darbujan/kdejehospoda",
+  "title": "KdeJeHospoda.cz",
+  "description": "Nearest pubs, bars and beer gardens in Czechia for given coordinates.",
+  "version": "1.0.0",
+  "websiteUrl": "https://kdejehospoda.cz/mcp",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://kdejehospoda.cz/api/mcp"
+    }
+  ]
+}
